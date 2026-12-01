@@ -1,7 +1,7 @@
-import './scene-resample.mjs?v=32ca270e2756c9d2';
-import './scene-render.mjs?v=32ca270e2756c9d2';
-import {loadNativeText,bitmap,composite} from './native-text.mjs?v=32ca270e2756c9d2';
-import {autoStyle,markup} from './auto-style.mjs?v=32ca270e2756c9d2';
+import './scene-resample.mjs?v=b07569076b045795';
+import './scene-render.mjs?v=b07569076b045795';
+import {loadNativeText,bitmap,composite} from './native-text.mjs?v=b07569076b045795';
+import {autoStyle,markup} from './auto-style.mjs?v=b07569076b045795';
 const Scene=globalThis.CardScene,resample=globalThis.CardResample;
 // Cache prepared pieces, not complete cards: changing text should not resample
 // the artwork, and adjusting a crop should not rasterize the same text again.
