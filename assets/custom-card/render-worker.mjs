@@ -1,4 +1,4 @@
-import {renderCard} from './render.mjs?v=3efe0c783fe63676';
+import {renderCard} from './render.mjs?v=4c3c83c27de270a6';
 let catalog,base;
 self.onmessage=async({data})=>{
  if(data.type==='init'){catalog=data.catalog;base=new URL(data.base);return;}
