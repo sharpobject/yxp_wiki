@@ -47,6 +47,13 @@ def main():
         require(not git("status", "--porcelain=v1", "--untracked-files=all").strip(), "Checkout is dirty")
 
     check_checkout()
+    # Validate the catalogs that the pinned raw-data URLs will expose before
+    # creating any publishable artifact. Every refresh path passes this gate.
+    result_metadata = json.loads(subprocess.check_output([
+        "node", str(Path(__file__).with_name("verify-recording-results.mjs")),
+        str(source), *ASSET_DIRECTORIES,
+    ]))
+    require(result_metadata.get("ok") is True, "Recording result metadata validation failed")
     prefixes = tuple(f"assets/{name}/data/" for name in ASSET_DIRECTORIES)
     pages = {f"{language}/{name}/index.html": name
              for name in ASSET_DIRECTORIES for language in ("en", "zh")}
@@ -95,7 +102,8 @@ def main():
     proof = {"ok": True, "commit": args.commit, "source": str(source), "output": str(output),
              "includedFiles": len(included), "omittedFiles": len(omitted),
              "outputBytes": output_bytes, "omittedBytes": sum(size for _, size in omitted),
-             "omittedDirectoryPrefixes": sorted(prefixes), "pageChanges": changes}
+             "omittedDirectoryPrefixes": sorted(prefixes), "pageChanges": changes,
+             "recordingResultMetadata": result_metadata}
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(proof, indent=2) + "\n")
     print(json.dumps({key: proof[key] for key in ("ok", "commit", "includedFiles", "omittedFiles",

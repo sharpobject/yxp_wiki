@@ -1525,8 +1525,8 @@
   }
 
   const recordingLabel = (item) => {
-    if (!item.targetUsername || !item.rounds) return item.label;
-    const parts = [item.targetUsername, `${item.rounds} ${copy.rounds}`];
+    const parts = [item.targetUsername || item.label || item.id];
+    if (item.rounds) parts.push(`${item.rounds} ${copy.rounds}`);
     if (Number.isInteger(item.placementStart) && item.placementStart > 0) {
       const average = (item.placementStart + item.placementEnd) / 2;
       const ordinal = n => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
@@ -1535,9 +1535,11 @@
     if (Number(item.gameMode) === 6) {
       parts.push(item.cupStage === "final" ? copy.cupFinal
         : item.cupStage === "preliminary" ? copy.cupPreliminary : copy.cup);
-    } else if (item.practice) {
+      parts.push(isChinese ? "不计分" : "Unrated");
+    } else if (Number(item.gameMode) === 2 || item.practice) {
       parts.push(copy.practice);
-    } else if (Number.isFinite(item.startingRating) && item.startingRating > 0) {
+      parts.push(isChinese ? "不计分" : "Unrated");
+    } else if (Number.isFinite(item.startingRating) && item.startingRating >= 0) {
       const kind = item.ratingKind === "dao" ? (isChinese ? "道心分" : "Dao Mind rating") : copy.rating;
       const change = Number.isFinite(item.ratingChange)
         ? ` (${item.ratingChange > 0 ? "+" : ""}${item.ratingChange})`
