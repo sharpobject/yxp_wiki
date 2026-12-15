@@ -18,7 +18,7 @@
 .card-history > summary:focus-visible {outline:2px solid var(--link)}
 .card-history[open] > summary {border-radius:7px 7px 0 0;background:var(--panel)}
 #card-history {padding:0 12px;scroll-margin-top:calc(var(--history-offset) + 44px)}
-#card-history .history-source, #card-history .history-related {
+#card-history .history-related {
   margin:0;
   padding:10px 0;
   border-top:1px solid var(--line);
@@ -27,10 +27,7 @@
   line-height:1.45;
 }
 #card-history .revision {padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:var(--history-offset)}
-#card-history .revision-heading {display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px;font-size:12px}
-#card-history h3 {margin:0;font-size:14px;font-variant-numeric:tabular-nums}
-#card-history .build, #card-history .changes {color:var(--muted)}
-#card-history .current-label {font-size:12px;font-weight:500;margin-inline-start:8px;color:#b3d6bc}
+#card-history h3 {margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 #card-history .history-levels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
 #card-history .history-level {
   display:grid;
@@ -49,11 +46,8 @@
 #card-history .history-level small {display:block;color:var(--muted);font-size:12px}
 #card-history .history-level p {margin:4px 0 0;font-size:14px;line-height:1.35}
 #card-history .history-level .game-color {color:var(--ink)!important}
-#card-history .history-level .source-note {margin-top:5px}
 @media(max-width:720px){
   .card-history {--history-offset:166px;margin-top:16px}
   #card-history {padding:0 9px}
-  #card-history .revision-heading {gap:3px 10px}
-  #card-history .changes {order:1;flex-basis:100%}
   #card-history .history-level {gap:8px;padding:7px;grid-template-columns:min(18vw,64px) minmax(0,1fr)}
 }
