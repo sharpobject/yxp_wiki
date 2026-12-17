@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cards - Yi Xian Card Gallery</title>
   <link rel="stylesheet" href="/yxp_wiki/assets/site.css">
-<!-- fate-previews:start --><link rel="stylesheet" href="/yxp_wiki/assets/fate-previews/preview.css?v=e5050edfc4d0"><script id="wiki-card-previews" data-wiki-base="/yxp_wiki" data-preview-lang="en" data-catalog-url="/yxp_wiki/assets/fate-previews/cards-en.json?v=e5050edfc4d0" defer src="/yxp_wiki/assets/fate-previews/preview.js?v=e5050edfc4d0"></script><!-- fate-previews:end -->
+<!-- fate-previews:start --><link rel="stylesheet" href="/yxp_wiki/assets/fate-previews/preview.css?v=65b1696d97f8"><script id="wiki-card-previews" data-wiki-base="/yxp_wiki" data-preview-lang="en" data-catalog-url="/yxp_wiki/assets/fate-previews/cards-en.json?v=65b1696d97f8" defer src="/yxp_wiki/assets/fate-previews/preview.js?v=65b1696d97f8"></script><!-- fate-previews:end -->
   <script data-card-components src="/yxp_wiki/assets/card-components/runtime/cards.js?v=c0e3044e1d17d145"></script>
 </head>
 <body>
@@ -3493,7 +3493,7 @@ if your hp is less than 12, this card&#x27;s atk is doubled [color:#9d1022|11]�
  class="stat-num" style="color:#9D1022">11</span> ATK<br>If your HP is less than 12, this card&#x27;s ATK is doubled</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="phase-2 special-3" data-search="dark star bat 暗星蝙蝠 99000201 [continuous]: after you attack your opponent, if [injured] your opponent&#x27;s hp is not greater than 5, you gain an equal amount of hp [持续]：攻击对方后若[击伤]的生命不大于5，回复等量生命">
+<article class="card-row" data-card-item data-filter="phase-2 special-3" data-search="dark star bat 暗星蝙蝠 99000201 [continuous]: if your attack [injured] the opponent&#x27;s hp by 5 or less, regain that much hp [持续]：攻击对方后若[击伤]的生命不大于5，回复等量生命">
 <img data-card-key="99000201_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
 <div>
@@ -3502,8 +3502,8 @@ if your hp is less than 12, this card&#x27;s atk is doubled [color:#9d1022|11]�
 <div class="catalog-card-original">暗星蝙蝠</div>
 <div class="muted">Foundation</div>
 <p><span
- class="kw">Continuous</span>: After you attack your opponent, if <span
- class="kw">Injured</span> your opponent&#x27;s HP is not greater than 5, you gain an equal amount of HP</p>
+ class="kw">Continuous</span>: If your attack <span
+ class="kw">Injured</span> the opponent&#x27;s HP by 5 or less, regain that much HP</p>
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="phase-2 special-3" data-search="lonely night wolf 孤夜狼 99000209 [continuous]: when your hp is less than half max hp, all cards add 4 atk [持续]：自身生命小于一半时，所有牌加4攻">
@@ -9376,7 +9376,7 @@ the next cloud sword gain [chase] [color:#9d1022|6]攻
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="phase-5 sect-2 special-12" data-search="m - shifting stars 幻•斗转星移 269 the next 1 slot [become star point]
-[continuous]: after each &quot;astral move&quot; card is played, the next 1 slot [become star point] and make an addtional 2 atk 后1格[成为星位]
+[continuous]: after each &quot;astral move&quot; card is played, the next 1 slot [become star point] and make an additional 2 atk 后1格[成为星位]
 [持续]：每次使用“星弈”牌后，使后1格[成为星位]，并追加2攻">
 <img data-card-key="269_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
@@ -9388,7 +9388,7 @@ the next cloud sword gain [chase] [color:#9d1022|6]攻
 <p>The next 1 slot <span
  class="kw">Become Star Point</span><br><span
  class="kw">Continuous</span>: After each &quot;Astral Move&quot; card is played, the next 1 slot <span
- class="kw">Become Star Point</span> and make an addtional 2 ATK</p>
+ class="kw">Become Star Point</span> and make an additional 2 ATK</p>
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="phase-5 sect-3 special-12" data-search="m - water spirit billows 幻•水灵波澜 271 gain 3 [force of water].
@@ -9507,8 +9507,8 @@ if this card not on [star point], [chase] [color:#9d1022|5]攻
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="phase-5 sect-3 special-12" data-search="m - five elements circulation 幻•五行流转 295 [qi]+[color:#2c81bf|2]
-if [five elements mutual generation] exists in an adjacent slot, [activate] the adjacent slot&#x27;s [five elements] and [chase]
-each time [five elements] is [activated] this battle, gain 2 [def] [灵气]+[color:#2c81bf|2]
+if either adjacent card&#x27;s element generates the other&#x27;s, [activate] both elements and [chase]
+gain 2 [def] for each [five elements] activation you have [灵气]+[color:#2c81bf|2]
 若相邻格存在[五行相生]，则[激活]相邻格的[五行]并[再次行动]
 本场战斗每[激活]过一次[五行]加2[防]">
 <img data-card-key="295_en"
@@ -9520,14 +9520,11 @@ each time [five elements] is [activated] this battle, gain 2 [def] [灵气]+[col
 <div class="muted">Incarnation</div>
 <p><span
  class="kw">Qi</span>+<span
- class="stat-num" style="color:#2C81BF">2</span><br>If [Five Elements Mutual Generation] exists in an adjacent slot, <span
- class="kw">Activate</span> the adjacent slot&#x27;s <span
- class="kw">Five Elements</span> and <span
- class="kw">Chase</span><br>Each time <span
- class="kw">Five Elements</span> is <span
- class="kw">Activated</span> this battle, gain 2 <span
- class="kw">DEF</span>
-</p>
+ class="stat-num" style="color:#2C81BF">2</span><br>If either adjacent card&#x27;s element generates the other&#x27;s, <span
+ class="kw">Activate</span> both elements and <span
+ class="kw">Chase</span><br>Gain 2 <span
+ class="kw">DEF</span> for each <span
+ class="kw">Five Elements</span> activation you have</p>
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="phase-5 sect-4 special-12" data-search="m - double trouble 幻•双鬼拍门 296 [color:#9d1022|6] atk × 2 
@@ -10351,10 +10348,10 @@ this card is considered both cloud sword and unrestrained sword.
  class="kw">Chase</span>.</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="phase-5 special-0" data-search="floating cloud chain steps 浮云连环步 402 [qi]+[color:#2c81bf|1]
+<article class="card-row" data-card-item data-filter="phase-5 special-0" data-search="floating cloud chain steps 浮云连环步 402 [qi]+[color:#2c81bf|2]
 [cloud sea]+3
 [odd slot]: next cloud sword triggers twice
-[even slot]: [agility]+10 [灵气]+[color:#2c81bf|1]
+[even slot]: [agility]+10 [灵气]+[color:#2c81bf|2]
 [云海]+3
 [奇数格]：下1张云剑连续生效两次
 [偶数格]：[身法]+10">
@@ -10367,7 +10364,7 @@ this card is considered both cloud sword and unrestrained sword.
 <div class="muted">Incarnation</div>
 <p><span
  class="kw">Qi</span>+<span
- class="stat-num" style="color:#2C81BF">1</span><br><span
+ class="stat-num" style="color:#2C81BF">2</span><br><span
  class="kw">Cloud Sea</span>+3<br><span
  class="kw">Odd Slot</span>: next Cloud Sword triggers twice<br><span
  class="kw">Even Slot</span>: <span
@@ -10512,8 +10509,8 @@ for every 2 [agility], the next &quot;crash fist&quot; gains 1 extra atk. [color
  class="kw">Agility</span>, the next &quot;Crash Fist&quot; gains 1 extra ATK.</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="phase-5 special-10" data-search="purple starburst 紫芒星爆 422 [star power]+2
-[continuous]: when consuming [qi] or [hexagram], prioritize using [star power] instead; when losing [star power], gain equal [increase atk]. [星力]+2
+<article class="card-row" data-card-item data-filter="phase-5 special-10" data-search="purple starburst 紫芒星爆 422 [star power]+3
+[continuous]: when consuming [qi] or [hexagram], prioritize using [star power] instead; when losing [star power], gain equal [increase atk]. [星力]+3
 [持续]：耗[灵气]或[卦象]时优先用[星力]代替，失去[星力]时获得等量[加攻]">
 <img data-card-key="422_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
@@ -10523,7 +10520,7 @@ for every 2 [agility], the next &quot;crash fist&quot; gains 1 extra atk. [color
 <div class="catalog-card-original">紫芒星爆</div>
 <div class="muted">Incarnation</div>
 <p><span
- class="kw">Star Power</span>+2<br><span
+ class="kw">Star Power</span>+3<br><span
  class="kw">Continuous</span>: When consuming <span
  class="kw">Qi</span> or <span
  class="kw">Hexagram</span>, prioritize using <span
@@ -10872,7 +10869,7 @@ both players lose 2 stacks of all debuffs and each cannot act for 1 turn [水灵
  class="kw">Force of Water</span>)<br>Both players lose 2 stacks of all Debuffs and each cannot act for 1 turn</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="phase-5 special-0" data-search="breaking army offensive 破军攻势 478 gain 1 [increase atk] each time you use a card with [hp cost]
+<article class="card-row" data-card-item data-filter="phase-5 special-0" data-search="breaking army offensive 破军攻势 478 gain 1 [increase atk] for each [hp cost] card you have played this battle
 [color:#9d1022|4] atk×2 每用过1次[耗生命]的牌就获得1层[加攻]
 [color:#9d1022|4]攻×2">
 <img data-card-key="478_en"
@@ -10883,8 +10880,8 @@ both players lose 2 stacks of all debuffs and each cannot act for 1 turn [水灵
 <div class="catalog-card-original">破军攻势</div>
 <div class="muted">Incarnation</div>
 <p>Gain 1 <span
- class="kw">Increase ATK</span> each time you use a card with <span
- class="kw">HP cost</span><br><span
+ class="kw">Increase ATK</span> for each <span
+ class="kw">HP cost</span> card you have played this battle<br><span
  class="stat-num" style="color:#9D1022">4</span> ATK×2</p>
 </div>
 </article>
@@ -13530,8 +13527,8 @@ this card costs 1 less [qi] for each different [five elements] type in your deck
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="phase-5 sect-3" data-search="wood spirit - spreading branches 木灵•散枝叶 7000112 [qi]+[color:#2c81bf|3]
-[wood spirit]: for the next 3 card plays, drain 1 hp from the opponent (+1 extra per [increase atk]). [灵气]+[color:#2c81bf|3]
-[木灵]：下3次使用牌时，吸取对方1生命（每有1层[加攻]多吸取1）">
+[wood spirit]: for the next 2 card plays, drain 1 hp from the opponent (+1 extra per [increase atk]). [灵气]+[color:#2c81bf|3]
+[木灵]：下2次使用牌时，吸取对方1生命（每有1层[加攻]多吸取1）">
 <img data-card-key="7000112_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
 <div>
@@ -13542,7 +13539,7 @@ this card costs 1 less [qi] for each different [five elements] type in your deck
 <p><span
  class="kw">Qi</span>+<span
  class="stat-num" style="color:#2C81BF">3</span><br><span
- class="kw">Wood Spirit</span>: For the next 3 card plays, drain 1 HP from the opponent (+1 extra per <span
+ class="kw">Wood Spirit</span>: For the next 2 card plays, drain 1 HP from the opponent (+1 extra per <span
  class="kw">Increase ATK</span>).</p>
 </div>
 </article>
@@ -15386,7 +15383,7 @@ for each different phase card in your deck, make an additional attack [color:#9d
  class="stat-num" style="color:#9D1022">3</span> ATK</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="special-extra" data-search="daoist rhyme aura 46 absorb : trigger the daoist rhyme omen (you can select a card to get)">
+<article class="card-row" data-card-item data-filter="special-extra" data-search="daoist rhyme aura 46 absorb : trigger the daoist rhyme omen and immediately gain the card you choose">
 <img data-card-key="46_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
 <div>
@@ -15396,7 +15393,7 @@ for each different phase card in your deck, make an additional attack [color:#9d
 <div class="muted">
 </div>
 <p><span
- class="kw">Absorb</span>: Trigger the Daoist Rhyme Omen (you can select a card to get)</p>
+ class="kw">Absorb</span>: Trigger the Daoist Rhyme Omen and immediately gain the card you choose</p>
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="special-extra" data-search="pure merpeople pearl 59 can be dragged to any merpeople pearl card with the same level to upgrade it">
@@ -15981,7 +15978,7 @@ for each different phase card in your deck, make an additional attack [color:#9d
  class="kw">Qi</span> exhausted</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="special-extra" data-search="demon sword - devour mountains 485 1 atk hp and max hp +12 post action : the above values increase by the highest amount of hp the opponent lost at once in this battle">
+<article class="card-row" data-card-item data-filter="special-extra" data-search="demon sword - devour mountains 485 6 atk hp and max hp +6 post action : the above values increase by the highest amount of hp the opponent lost at once in this battle">
 <img data-card-key="485_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
 <div>
@@ -15991,16 +15988,16 @@ for each different phase card in your deck, make an additional attack [color:#9d
 <div class="muted">
 </div>
 <p><span
- class="stat-num" style="color:#9D1022">1</span> ATK<br>HP and Max HP +12<br><span
+ class="stat-num" style="color:#9D1022">6</span> ATK<br>HP and Max HP +6<br><span
  class="kw">Post Action</span>: the above values increase by the highest amount of HP the opponent lost at once in this battle</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="special-extra" data-search="fleeting moment 486 def + 4 deal 4 dmg agility +10 first use : skip your next 2 cards post action : upgrade your next 2 cards">
+<article class="card-row" data-card-item data-filter="special-extra" data-search="demon sword - fleeting moment 486 def + 4 deal 4 dmg agility +10 first use : skip your next 2 cards post action : upgrade your next 2 cards">
 <img data-card-key="486_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
 <div>
 <a
- href="/yxp_wiki/en/cards/486.html" data-card-preview="486"><strong>Fleeting Moment</strong></a>
+ href="/yxp_wiki/en/cards/486.html" data-card-preview="486"><strong>Demon Sword - Fleeting Moment</strong></a>
 <div class="catalog-card-original">魔剑•须臾</div>
 <div class="muted">
 </div>
@@ -16015,7 +16012,7 @@ for each different phase card in your deck, make an additional attack [color:#9d
  class="kw">Upgrade</span> your next 2 cards</p>
 </div>
 </article>
-<article class="card-row" data-card-item data-filter="special-extra" data-search="demon sword - returning edge 487 2 atk gain 1 atk per 1 hp injured on the opponent last round">
+<article class="card-row" data-card-item data-filter="special-extra" data-search="demon sword - returning edge 487 2 atk if your attacks injured the opponent’s hp on your previous turn, make one additional attack (1 atk per 1 hp lost this way)">
 <img data-card-key="487_en"
  src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22308%22 height=%22508%22/%3E" alt="">
 <div>
@@ -16025,8 +16022,8 @@ for each different phase card in your deck, make an additional attack [color:#9d
 <div class="muted">
 </div>
 <p><span
- class="stat-num" style="color:#9D1022">2</span> ATK<br>Gain 1 ATK per 1 HP <span
- class="kw">Injured</span> on the opponent last round</p>
+ class="stat-num" style="color:#9D1022">2</span> ATK<br>If your attacks <span
+ class="kw">Injured</span> the opponent’s HP on your previous turn, make one additional attack (1 ATK per 1 HP lost this way)</p>
 </div>
 </article>
 <article class="card-row" data-card-item data-filter="special-extra" data-search="demon sword - soul pursuit 488 3 atk afterwards, each time you play a non-demon sword card, make an additional 3 atk (gain hp equal to the injured dealt to the opponent)">
