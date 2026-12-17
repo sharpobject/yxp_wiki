@@ -119,7 +119,7 @@
       const deadline = last == null ? '' : `<span class="fate-deadline${selectedRound === last ? ' last-now' : ''}">${text.lastOffer}: R${last}</span>`;
       return `<li><a class="fate" data-fate="${escapeHTML(fate.id)}" href="${link(fate.id)}" title="${escapeHTML(fate.name + (conditions.length ? ' — ' + conditions.join('; ') : ''))}"><span class="fate-icon">${fate.artworkHtml || ''}</span><span>${escapeHTML(fate.name)}${condition}${deadline}</span></a></li>`;
     }).join('');
-    return `<article class="pool-card" id="${preview ? 'preview-' : ''}${escapeHTML(pool.id)}"><div class="pool-head"><h3><a href="${link(pool.id)}">${escapeHTML(pool.name)}</a></h3><span class="pool-total" title="${text.potential}">${fates.length}</span><p class="pool-theme">${escapeHTML(pool.theme)}</p></div><ul class="fate-list">${items}</ul>${target ? `<button type="button" class="pool-skip" data-skip="${escapeHTML(target.id)}">${text.skip} → ${escapeHTML(target.name)} <span aria-hidden="true">↗</span></button>` : ''}</article>`;
+    return `<article class="pool-card" id="${preview ? 'preview-' : ''}${escapeHTML(pool.id)}"><div class="pool-head"><h3><a href="${link(pool.id)}">${escapeHTML(pool.name)}</a></h3><span class="pool-total" title="${text.potential}">${fates.length}</span><p class="pool-theme">${escapeHTML(pool.theme)} · ${escapeHTML(pool.reroll)}</p>${pool.tip ? `<p class="pool-theme">${escapeHTML(pool.tip)}</p>` : ''}</div><ul class="fate-list">${items}</ul>${target ? `<button type="button" class="pool-skip" data-skip="${escapeHTML(target.id)}">${text.skip} → ${escapeHTML(target.name)} <span aria-hidden="true">↗</span></button>` : ''}</article>`;
   }
 
   function mount(document, window, data) {
