@@ -219,7 +219,7 @@
     deck: "卡组", previousDeck: "上一轮卡组", hand: "手牌", slots: "格", noDeck: "未记录到可见卡组。",
     hiddenHand: "此时未记录该玩家的手牌。", round: "第", roundSuffix: "轮",
     rerollsRemaining: "次刷新剩余", selectHdf: "选择天衍仙命",
-    selectTalent: "选择仙命", selectDaoYun: "选择卡牌", noActions: "尚无玩家操作。",
+    selectTalent: "选择仙命", selectDaoYun: "选择卡牌", noActions: "暂无玩家操作记录。",
     jumpRound: "跳转到轮次…", loading: "正在载入…", couldNotLoad: "无法载入", noRecordings: "没有完整录像。",
     rating: "分", rounds: "轮", currentPrivate: "当前私密视角", cupPreliminary: "天衍杯初赛", cupFinal: "天衍杯决赛", cup: "天衍杯", practice: "练习赛",
     actionKinds: { draw: "抽牌", gain: "获得卡牌", move: "移动", rearrange: "调整", upgrade: "合成", exchange: "换牌", absorb: "吸收", destiny: "命元", leave: "离场", emote: "表情", breakthrough: "突破", sideJob: "副职业", immortalFate: "仙命", heavenlyFate: "天衍仙命", heavenlyFateUse: "使用天衍仙命", seasonalFate: "百家仙命", seasonalFateUse: "使用百家仙命", sigilMove: "移动刻印", sigilBuy: "购买刻印", sigilRefine: "炼化刻印", sigilRefresh: "刷新刻印商店", sigilReplace: "更换刻印", reroll: "刷新" },
@@ -234,7 +234,7 @@
     deck: "Deck", previousDeck: "Previous-round deck", hand: "Hand", slots: "slots", noDeck: "No deck was visible.",
     hiddenHand: "This player’s private hand was not recorded at this point.", round: "Round ", roundSuffix: "",
     rerollsRemaining: "rerolls remaining", selectHdf: "Select a Heavenly Derivation Fate",
-    selectTalent: "Select an Immortal Fate", selectDaoYun: "Select a Card", noActions: "No player action has occurred yet.",
+    selectTalent: "Select an Immortal Fate", selectDaoYun: "Select a Card", noActions: "No player actions recorded yet.",
     jumpRound: "Jump to round…", loading: "Loading…", couldNotLoad: "Could not load", noRecordings: "No complete recordings are available.",
     rating: "rating", rounds: "rounds", currentPrivate: "Current private view", cupPreliminary: "Heavenly Derivation Cup preliminary", cupFinal: "Heavenly Derivation Cup final", cup: "Heavenly Derivation Cup", practice: "Practice",
     actionKinds: { draw: "Draw", gain: "Gain", move: "move", rearrange: "rearrange", upgrade: "upgrade", exchange: "exchange", absorb: "absorb", destiny: "destiny", leave: "left", emote: "emote", breakthrough: "breakthrough", sideJob: "Side Job", immortalFate: "Immortal Fate", heavenlyFate: "Heavenly Derivation", heavenlyFateUse: "used Heavenly Derivation", seasonalFate: "Hundred Schools", seasonalFateUse: "used Hundred Schools", sigilMove: "Move sigil", sigilBuy: "Buy sigil", sigilRefine: "Refine sigil", sigilRefresh: "Refresh sigil shop", sigilReplace: "Replace sigil", reroll: "reroll" },
@@ -424,7 +424,10 @@
       </div>`;
     }
     const name = localizedInfo(info) || copy.unknownCard;
-    const level = isChinese ? `${info.upgrade ?? 1}级` : `Lv.${info.upgrade ?? 1}`;
+    // Older exports put each Fortune voucher's phase in the upgrade field.
+    const voucher = cardId >= 99_000_000 && cardId <= 99_050_005 && cardId % 10_000 <= 5;
+    const upgrade = voucher ? 1 : info.upgrade ?? 1;
+    const level = isChinese ? `${upgrade}级` : `Lv.${upgrade}`;
     if (info.placeholder) return `<div class="game-card placeholder-card unknown-card" data-card-identity="unknown" title="${esc(name)}"><span class="card-fallback"><strong>${esc(name)}</strong></span></div>`;
     if (Number(cardId) === -1) return `<div class="game-card special-card" title="${esc(name)} ${esc(level)}"><img data-asset-fallback class="card-special-art" src="${specialCardArt(cardId)}" alt=""><span class="special-card-name"><strong>${esc(name)}</strong><small>${esc(level)}</small></span></div>`;
     return `<div class="game-card" title="${esc(name)} ${esc(level)}">
@@ -1090,6 +1093,8 @@
   };
   const actionKindText = (action, mechanic = 10) => ["seasonalFate", "seasonalFateUse"].includes(action.kind) && Number(mechanic) > 0 && Number(mechanic) < 9
     ? seasonName(String(mechanic))
+    : Number(mechanic) === 9 && action.kind === "gain" && action.acquisitionProvenance?.poolDebitKnown === false
+    ? isChinese ? "选牌" : "Card choice"
     : action.kind === "destiny" && Number(action.round) > 0
     ? isChinese ? `${copy.round}${action.round}${copy.roundSuffix}${copy.battle}` : `${copy.round}${action.round}${copy.roundSuffix} ${copy.battle}`
     : copy.actionKinds[action.kind] || action.kind;
