@@ -222,7 +222,7 @@
     selectTalent: "选择仙命", selectDaoYun: "选择卡牌", noActions: "暂无玩家操作记录。",
     jumpRound: "跳转到轮次…", loading: "正在载入…", couldNotLoad: "无法载入", noRecordings: "没有完整录像。",
     rating: "分", rounds: "轮", currentPrivate: "当前私密视角", cupPreliminary: "天衍杯初赛", cupFinal: "天衍杯决赛", cup: "天衍杯", practice: "练习赛",
-    actionKinds: { draw: "抽牌", gain: "获得卡牌", move: "移动", rearrange: "调整", upgrade: "合成", exchange: "换牌", absorb: "吸收", destiny: "命元", leave: "离场", emote: "表情", breakthrough: "突破", sideJob: "副职业", immortalFate: "仙命", heavenlyFate: "天衍仙命", heavenlyFateUse: "使用天衍仙命", seasonalFate: "百家仙命", seasonalFateUse: "使用百家仙命", sigilMove: "移动刻印", sigilBuy: "购买刻印", sigilRefine: "炼化刻印", sigilRefresh: "刷新刻印商店", sigilReplace: "更换刻印", reroll: "刷新" },
+    actionKinds: { observation: "记录", shop: "整备", draw: "抽牌", gain: "获得卡牌", move: "移动", rearrange: "调整", upgrade: "合成", exchange: "换牌", absorb: "吸收", destiny: "命元", leave: "离场", emote: "表情", breakthrough: "突破", sideJob: "副职业", immortalFate: "仙命", heavenlyFate: "天衍仙命", heavenlyFateUse: "使用天衍仙命", seasonalFate: "百家仙命", seasonalFateUse: "使用百家仙命", sigilMove: "移动刻印", sigilBuy: "购买刻印", sigilRefine: "炼化刻印", sigilRefresh: "刷新刻印商店", sigilReplace: "更换刻印", reroll: "刷新" },
     battle: "战斗", battleResult: "战斗结果", win: "胜", loss: "负", resultUnavailable: "未记录", firstAction: "先手", opponentLastRound: "对手上一轮",
     previousOffer: "此前选项", rerolled: "刷新", rerolledAway: "已刷走", finalOffer: "最终选项", offer: "选项", daoYunChoices: "道韵预感", cardSelections: "卡牌选择", chosen: "已选择", innerDemon: "心魔", andOtherCards: (count) => `另有 ${count} 张牌`,
     filters: "筛选", heavenlyFateFilter: "已选择的天衍仙命", sideJobFilter: "副职业", opponentFilter: "人类对手角色", anySideJob: "任意副职业", clearFilters: "清除", noMatchingRecordings: "没有符合条件的录像",
@@ -237,7 +237,7 @@
     selectTalent: "Select an Immortal Fate", selectDaoYun: "Select a Card", noActions: "No player actions recorded yet.",
     jumpRound: "Jump to round…", loading: "Loading…", couldNotLoad: "Could not load", noRecordings: "No complete recordings are available.",
     rating: "rating", rounds: "rounds", currentPrivate: "Current private view", cupPreliminary: "Heavenly Derivation Cup preliminary", cupFinal: "Heavenly Derivation Cup final", cup: "Heavenly Derivation Cup", practice: "Practice",
-    actionKinds: { draw: "Draw", gain: "Gain", move: "move", rearrange: "rearrange", upgrade: "upgrade", exchange: "exchange", absorb: "absorb", destiny: "destiny", leave: "left", emote: "emote", breakthrough: "breakthrough", sideJob: "Side Job", immortalFate: "Immortal Fate", heavenlyFate: "Heavenly Derivation", heavenlyFateUse: "used Heavenly Derivation", seasonalFate: "Hundred Schools", seasonalFateUse: "used Hundred Schools", sigilMove: "Move sigil", sigilBuy: "Buy sigil", sigilRefine: "Refine sigil", sigilRefresh: "Refresh sigil shop", sigilReplace: "Replace sigil", reroll: "reroll" },
+    actionKinds: { observation: "Note", shop: "Shop", draw: "Draw", gain: "Gain", move: "move", rearrange: "rearrange", upgrade: "upgrade", exchange: "exchange", absorb: "absorb", destiny: "destiny", leave: "left", emote: "emote", breakthrough: "breakthrough", sideJob: "Side Job", immortalFate: "Immortal Fate", heavenlyFate: "Heavenly Derivation", heavenlyFateUse: "used Heavenly Derivation", seasonalFate: "Hundred Schools", seasonalFateUse: "used Hundred Schools", sigilMove: "Move sigil", sigilBuy: "Buy sigil", sigilRefine: "Refine sigil", sigilRefresh: "Refresh sigil shop", sigilReplace: "Replace sigil", reroll: "reroll" },
     battle: "battle", battleResult: "Battle result", win: "Win", loss: "Loss", resultUnavailable: "Not recorded", firstAction: "Acts first", opponentLastRound: "Opponent · last round",
     previousOffer: "Previous offer", rerolled: "Rerolled", rerolledAway: "Rerolled away", finalOffer: "Final offer", offer: "Offer", daoYunChoices: "Daoist Rhyme Omens", cardSelections: "Card selections", chosen: "Chosen", innerDemon: "Inner Demon", andOtherCards: (count) => `and ${count} other cards`,
     filters: "Filters", heavenlyFateFilter: "Chosen Heavenly Derivation Fates", sideJobFilter: "Side Job", opponentFilter: "Human opponent characters", anySideJob: "Any Side Job", clearFilters: "Clear", noMatchingRecordings: "No matching recordings",
@@ -442,6 +442,11 @@
   function cardTransition(before, after, step) {
     const deck = (after?.privatePlayer?.deck ?? []).map(id => ({ id, change: "" }));
     const hand = (after?.privatePlayer?.hand ?? []).map(id => ({ id, change: "" }));
+    const attack=step?.nativeHandAttack;
+    if(attack && hand[attack.slot]?.id===0){
+      hand[attack.slot].normalAttack=true;
+      if(attack.appeared)hand[attack.slot].change="appear";
+    }
     const vase = Array.from({length: 3}, (_, i) => {
       const id = after?.privatePlayer?.cardStorage?.[199]?.[i];
       return {id: id === undefined ? 0 : id, change: ""};
@@ -521,7 +526,7 @@
   }
 
   function transitionCard(entry, owner = null) {
-    let html = card(entry.id, false, owner);
+    let html = card(entry.id, entry.id===0 && entry.normalAttack===true, owner);
     if (!entry.change) return html;
     const status = entry.change === "appear"
       ? (isChinese ? "新卡牌 / 新位置" : "New card / new position")
@@ -1257,14 +1262,11 @@
     previous.disabled = index === 0;
     next.disabled = index === recording.steps.length - 1;
     $("#step-label").textContent = `${index + 1} / ${recording.steps.length}`;
-    const evidenceLabel = recording.integrity?.timeline === "reconstructed"
-      ? (isChinese ? "重建回放（含推断）" : "Reconstructed replay (includes inference)")
-      : !recording.integrity ? (isChinese ? "旧回放：来源未验证" : "Legacy replay: provenance unverified") : "";
+    const legacyLabel = !recording.integrity
+      ? (isChinese ? "旧回放：来源未验证" : "Legacy replay: provenance unverified") : "";
     $("#recording-meta").textContent = [state.players[targetUid]?.username
-      || activeCatalogItem?.targetUsername || recording.targetUsername, evidenceLabel].filter(Boolean).join(" · ");
-    $("#recording-meta").title = isChinese
-      ? "未知卡牌身份以未知显示。重建的动作、时序与卡牌身份可能包含推断。原生快照中的牌池计数也可能滞后。"
-      : "Unknown card identities remain unknown. Reconstructed actions, timing and identities may be inferred. Native snapshot stock counts may also be stale.";
+      || activeCatalogItem?.targetUsername || recording.targetUsername, legacyLabel].filter(Boolean).join(" · ");
+    $("#recording-meta").title = legacyLabel;
     document.querySelectorAll(".player-portrait").forEach((button) => button.addEventListener("click", () => {
       selectedUid = button.dataset.uid;
       selectionFollowsTarget = selectedUid === targetUid;
@@ -1470,7 +1472,31 @@
         || Object.values(state.players ?? {}).some(player => player.lastRound?.xianMoStrategies?.length));
       const note = preseason ? (isChinese ? " · 本场对局未启用百家之道" : " · Hundred Schools was not enabled in this match")
         : noSeasonalChoices ? (isChinese ? " · 此录像未包含百家之道选项" : " · Hundred Schools choices were not included in this recording") : "";
-      resultSummary.textContent = recordingLabel(item) + note;
+      const integrity = data.integrity ?? {};
+      const partialOpening = integrity.partialOpening === true || data.steps.some(step =>
+        step.humanActions?.some(action => action.aggregate?.partialObservation === true));
+      const openingNotes = [];
+      if (partialOpening) {
+        const exact = integrity.missingOpeningExchanges;
+        const minimum = integrity.openingExchangeMinimum;
+        const exchanges = exact ?? minimum;
+        if (Number.isSafeInteger(exchanges) && exchanges > 0 && (exact == null || minimum == null)) {
+          const qualifier = exact == null ? (isChinese ? "至少" : "At least ") : "";
+          openingNotes.push(isChinese ? "开局" + qualifier + "有 " + exchanges + " 次换牌未录到"
+            : qualifier + exchanges + (exchanges === 1 ? " earlier exchange not shown" : " earlier exchanges not shown"));
+        }
+        const round = integrity.firstInventoryRound;
+        if (Number.isSafeInteger(round) && round >= 2) {
+          openingNotes.push(isChinese ? "第 " + round + " 回合首次显示手牌" : "First hand shown in round " + round);
+        }
+        if (integrity.firstInventoryAtBattle === true) {
+          openingNotes.push(isChinese ? "战斗时首次显示手牌" : "First hand shown at battle");
+        }
+        if (!openingNotes.length) openingNotes.push(isChinese ? "开局记录不完整" : "Partial opening");
+      }
+      const drawNote = integrity.unknownDraws?.length
+        ? (isChinese ? " · 部分抽到的牌未知" : " · Some drawn cards are unknown") : "";
+      resultSummary.textContent = [recordingLabel(item) + note, ...openingNotes].join(" · ") + drawNote;
       resultSummary.hidden = false;
     }
     const firstRecordedIndex = states.findIndex((state) => state.round > 0);
