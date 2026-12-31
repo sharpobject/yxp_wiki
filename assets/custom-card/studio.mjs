@@ -1,6 +1,6 @@
-import {defaults,decode,encode,normalize} from './model.mjs?v=b86478d0ae33802c';
-import {createRenderer,loadImage} from './render-client.mjs?v=b86478d0ae33802c';
-import {richChars} from './native-layout.mjs?v=b86478d0ae33802c';
+import {defaults,decode,encode,normalize} from './model.mjs?v=4987a646bee20a09';
+import {createRenderer,loadImage} from './render-client.mjs?v=4987a646bee20a09';
+import {richChars} from './native-layout.mjs?v=4987a646bee20a09';
 const root=document.querySelector('#card-studio'),ui=root.dataset.language,t=(en,zh)=>ui==='zh'?zh:en;
 const base=new URL('./',import.meta.url),$=s=>root.querySelector(s);
 let catalog,state,view=new URLSearchParams(location.search).get('view')==='1',uploads={},undo=[],redo=[],renderSerial=0,pickerSlot='A',libraryLimit=60;

@@ -1,5 +1,5 @@
-import {applyPhraseStyles} from './phrase-style.mjs?v=b86478d0ae33802c';
-import {richChars,BODY} from './native-layout.mjs?v=b86478d0ae33802c';
+import {applyPhraseStyles} from './phrase-style.mjs?v=4987a646bee20a09';
+import {richChars,BODY} from './native-layout.mjs?v=4987a646bee20a09';
 const escape=s=>s.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&');
 export function autoStyle(text,language,lexicon){
  const parts=text.split(/(\[[^\]]+\])/g),overrides=[];let plain='',offset=0;
